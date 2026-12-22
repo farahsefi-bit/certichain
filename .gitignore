@@ -1,0 +1,15 @@
+node_modules/
+contracts/artifacts/
+contracts/cache/
+contracts/deployment.json
+backend/.env
+backend/*.db
+backend/.venv/
+__pycache__/
+*.pyc
+android/local.properties
+android/.gradle/
+android/**/build/
+*.jks
+*.keystore
+keystore.properties
