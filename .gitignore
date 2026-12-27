@@ -5,6 +5,7 @@ contracts/deployment.json
 backend/.env
 backend/*.db
 backend/.venv/
+backend/tamper.py
 __pycache__/
 *.pyc
 android/local.properties
@@ -13,3 +14,5 @@ android/**/build/
 *.jks
 *.keystore
 keystore.properties
+android/.idea/
+android/.kotlin/

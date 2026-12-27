@@ -30,13 +30,15 @@ KEYWORDS = {
 }
 
 
-def _fallback(courses: list[str]) -> dict:
+def _fallback(payload: dict) -> dict:
+    courses = payload["courses"]
     skills = []
     for skill, keys in KEYWORDS.items():
         ev = [c for c in courses if any(k in c.lower() for k in keys)]
         if ev:
             skills.append({"name": skill, "evidence": ev})
-    return {"summary": None, "skills": skills}
+    return {"summary": _summary(payload, skills), "skills": skills}
+
 
 
 def _chat_json(payload: dict) -> dict:
@@ -67,6 +69,23 @@ def validate(raw: dict, courses: list[str]) -> dict:
     return {"summary": raw.get("summary"), "skills": skills}
 
 
+def _fallback(payload: dict) -> dict:
+    courses = payload["courses"]
+    skills = []
+    for skill, keys in KEYWORDS.items():
+        ev = [c for c in courses if any(k in c.lower() for k in keys)]
+        if ev:
+            skills.append({"name": skill, "evidence": ev})
+    return {"summary": _summary(payload, skills), "skills": skills}
+
+
+def _summary(payload: dict, skills: list[dict]) -> str:
+    names = ", ".join(s["name"] for s in skills[:5]) or "compétences générales en informatique"
+    return (f"Titulaire du diplôme « {payload['degree_title']} » ({payload['level']}, "
+            f"domaine {payload['field']}) délivré par {payload['issuer']}. "
+            f"Compétences acquises : {names}.")
+
+
 def analyze(payload: dict) -> dict:
     courses = payload["courses"]
     if settings.llm_enabled:
@@ -74,10 +93,12 @@ def analyze(payload: dict) -> dict:
             body = {k: payload[k] for k in ("degree_title", "field", "level", "courses")}
             result = validate(_chat_json(body), courses)
             if result["skills"]:
+                if not result["summary"]:
+                    result["summary"] = _summary(payload, result["skills"])
                 return result
-        except Exception as e:  # Ollama éteint, JSON invalide, timeout...
+        except Exception as e:
             log.warning("LLM indisponible, repli par mots-clés : %s", e)
-    return _fallback(courses)
+    return _fallback(payload)
 
 
 def analyze_and_store(diploma_id: str) -> None:
@@ -125,3 +146,8 @@ def parse_query(query: str) -> list[str]:
         except Exception as e:
             log.warning("parse_query en repli : %s", e)
     return [query]
+def _summary(payload: dict, skills: list[dict]) -> str:
+    names = ", ".join(s["name"] for s in skills[:5]) or "compétences générales en informatique"
+    return (f"Titulaire du diplôme « {payload['degree_title']} » ({payload['level']}, "
+            f"domaine {payload['field']}) délivré par {payload['issuer']}. "
+            f"Compétences acquises : {names}.")

@@ -6,7 +6,7 @@ def test_ordre_des_cles_sans_effet():
 
 
 def test_une_modification_change_le_hash():
-    base = {"degree": "Master", "name": "Amina"}
+    base = {"degree": "Master", "name": "farah"}
     assert diploma_hash(base) != diploma_hash({**base, "degree": "Doctorat"})
 
 

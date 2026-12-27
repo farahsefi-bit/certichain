@@ -3,7 +3,7 @@ import json
 from app.core.canonical import diploma_hash
 from app.services.verification import evaluate
 
-PAYLOAD = {"degree_title": "Master IA", "student_name": "Amina", "salt": "abc"}
+PAYLOAD = {"degree_title": "Master IA", "student_name": "farah", "salt": "abc"}
 JSON = json.dumps(PAYLOAD)
 H = diploma_hash(PAYLOAD)
 ADDR = "0xAbC0000000000000000000000000000000000001"

@@ -22,7 +22,7 @@ def token(email, pw):
 
 with SessionLocal() as db:
     ensure_user(db, "admin@certichain.dev", "admin1234", "admin", "Admin")
-    ensure_user(db, "amina@student.dev", "student1234", "student", "Amina Ben Ali")
+    ensure_user(db, "farah@student.dev", "student1234", "student", "farah  SEFI")
     ensure_user(db, "karim@student.dev", "student1234", "student", "Karim Trabelsi")
     ensure_user(db, "hr@acme.dev", "company1234", "company", "ACME Recrutement")
 
@@ -33,7 +33,7 @@ print("Université :", r.status_code, r.text)
 
 uni = {"Authorization": f"Bearer {token('ensi@univ.dev', 'univ12345')}"}
 demo = [
-    ("amina@student.dev", "Diplôme national d'ingénieur en Génie Logiciel", "Informatique", "Ingénieur",
+    ("farah@student.dev", "Diplôme national d'ingénieur en Génie Logiciel", "Informatique", "Ingénieur",
      ["Machine Learning", "Deep Learning", "Cybersécurité des réseaux", "Cryptographie appliquée",
       "Développement Android", "Bases de données avancées"]),
     ("karim@student.dev", "Licence en Informatique de Gestion", "Informatique", "Licence",

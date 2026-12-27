@@ -84,8 +84,13 @@ def revoke(
 
 
 @router.get("/mine", response_model=list[DiplomaOut])
-def mine(db: Session = Depends(get_db), user: User = Depends(require_role("student"))):
-    rows = db.query(Diploma).filter_by(student_id=user.id).order_by(Diploma.created_at.desc()).all()
+def mine(
+    db: Session = Depends(get_db),
+    user: User = Depends(require_role("student", "university", "company", "admin")),
+):
+    if user.role != "student":
+        return []
+    rows = db.query(Diploma).filter_by(student_id=user.id).all()
     return [to_out(d) for d in rows]
 
 
