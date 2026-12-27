@@ -1,6 +1,7 @@
 # CertiChain : vérification intelligente des diplômes
 
 Projet de Développement Mobile (II3-GL, 2026/2027), encadré par Mme Amina Jarraya.
+
 Auteure : Farah Sefi
 
 CertiChain permet de lutter contre la falsification des diplômes et de simplifier leur vérification.
@@ -51,3 +52,4 @@ L'administration (autorisation des universités) se fait via l'API (`POST /admin
 - Seul le hash du diplôme est écrit sur la blockchain, aucune donnée personnelle.
 - Anti-hallucination : une compétence n'est retenue que si elle cite un cours existant du diplôme.
 
+## Vidéo de démonstration
