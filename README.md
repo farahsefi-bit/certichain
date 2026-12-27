@@ -52,4 +52,8 @@ L'administration (autorisation des universités) se fait via l'API (`POST /admin
 - Seul le hash du diplôme est écrit sur la blockchain, aucune donnée personnelle.
 - Anti-hallucination : une compétence n'est retenue que si elle cite un cours existant du diplôme.
 
-## Vidéo de démonstration
+## 2 Vidéos de démonstration
+
+https://drive.google.com/file/d/1KO44wdDfX0-gqsauNJDRXt30gKGCJxrk/view?usp=sharing
+
+https://drive.google.com/file/d/1rnjdsV8xxRGtl7aIv0sA3lZ_GB2W5V7a/view?usp=sharing
